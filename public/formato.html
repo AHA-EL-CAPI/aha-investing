@@ -57,7 +57,7 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="nota">Casi siempre es tu cédula, sin puntos. Se usa solo para abrir el archivo.</div></div>
 </fieldset>
 </div>
-<label class="acepto" id="permiso" hidden><input type="checkbox" id="autoriza"><span>Autorizo a Alejandro Hernández Arboleda (AHA Investing) a tratar mis respuestas y, si los adjunto, mi historia laboral y su clave solo para preparar mi sesión, y a enviarlos y procesarlos con servicios de Google y de inteligencia artificial, incluso fuera de Colombia. Se borran de Google en máximo 30 días (más hasta 30 en papelera) y al terminar el análisis. Puedo conocer, corregir, suprimir o revocar por WhatsApp 315 494 5352. <a href="/privacidad#formulario" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
+<label class="acepto" id="permiso" hidden><input type="checkbox" id="autoriza"><span>Autorizo a Alejandro Hernández Arboleda (AHA Investing) a tratar mis respuestas y, si los adjunto, mi historia laboral y su clave solo para preparar mi sesión, y a enviarlos y procesarlos con servicios de Google, de mensajería (solo mi nombre, para el aviso) y de inteligencia artificial, incluso fuera de Colombia. Se borran de Google en máximo 30 días (más hasta 30 en papelera) y al terminar el análisis. Puedo conocer, corregir, suprimir o revocar por WhatsApp 315 494 5352. <a href="/privacidad#formulario" target="_blank" rel="noopener">Política de privacidad</a>.</span></label>
 <div id="estado" class="estado" role="status" aria-live="polite"></div>
 <button type="button" id="enviar">Enviar</button>
 <button type="button" id="whatsapp" hidden></button>
@@ -100,7 +100,7 @@ function mensaje() {
 }
 // Vacía = solo WhatsApp. Aquí va la URL /exec de puente.gs.
 const URL_SCRIPT = "https://script.google.com/macros/s/AKfycbxFPb2sFobjUDWIz3Bq7LFwXhbxt-TCqg2mxIpkxDhus0TUMnHXcVJOGnJQD91mTSCvuA/exec";
-const VERSION_AUTORIZACION = "2";
+const VERSION_AUTORIZACION = "3";
 const MAX_ARCHIVOS = 5, MAX_MB = 10, MAX_TOTAL_MB = 15;
 
 const $ = id => document.getElementById(id);
