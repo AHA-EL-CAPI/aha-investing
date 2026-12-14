@@ -29,6 +29,11 @@ export default function Privacidad() {
       <p>Si quiere que se borre un comentario, un mensaje o un dato suyo guardado por estas herramientas, escriba al contacto de abajo.</p>
       <h2 style={{ fontWeight: 600, marginTop: 20 }}>Contacto</h2>
       <p>WhatsApp de negocio: +57 315 494 5352.</p>
+      <section id="formulario" style={{ marginTop: 40, paddingTop: 16, borderTop: '1px solid rgba(128,128,128,.35)', scrollMarginTop: 16 }}>
+        <h2 style={{ fontSize: 22, fontWeight: 700 }}>Formulario previo a la sesión</h2>
+        <p style={{ opacity: 0.7, marginBottom: 12 }}>Vigente desde el 14 de diciembre de 2026</p>
+        <p>Responsable: Alejandro Hernández Arboleda, persona natural (AHA Investing), WhatsApp 315 494 5352. Con su autorización (Ley 1581 de 2012) tratamos sus respuestas y, si los adjunta, su historia laboral y la clave del PDF, solo para preparar el análisis de su sesión. Los recibimos por servicios de Google y los analizamos en nuestro equipo con herramientas de Google y de inteligencia artificial, que pueden procesarlos fuera de Colombia. No los vendemos ni compartimos. Se borran de Google en máximo 30 días (más hasta 30 en papelera) y, al terminar el análisis, eliminamos sus datos; solo queda la estructura anónima del documento. Puede conocer, actualizar, rectificar y suprimir sus datos, revocar la autorización, pedir prueba de ella y quejarse ante la SIC, escribiendo al WhatsApp 315 494 5352.</p>
+      </section>
       <p style={{ marginTop: 32 }}><Link href="/">Volver al inicio</Link></p>
     </main>
   );
