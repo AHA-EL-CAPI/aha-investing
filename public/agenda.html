@@ -427,6 +427,18 @@ $("copy").addEventListener("click", async () => {
 try {
   new IntersectionObserver(es => { $("sticky").hidden = es[0].isIntersecting; }, {threshold:.15}).observe($("agenda"));
 } catch(e){}
+// Medicion: visitas y clics por red (solo contadores; sin datos personales)
+(function(){
+  const RED = {fb:/facebook|fb\.com|fb\.me/, ig:/instagram/, tt:/tiktok/, yt:/youtube|youtu\.be/, li:/linkedin|lnkd\.in/, wa:/whatsapp|wa\.me/};
+  let f = "";
+  try { f = (new URLSearchParams(location.search).get("utm_source") || "").toLowerCase(); if(f) sessionStorage.setItem("aha_f", f); else f = sessionStorage.getItem("aha_f") || ""; } catch(e){}
+  if(!RED[f]){ const r = document.referrer; f = r ? (Object.keys(RED).find(k => RED[k].test(r)) || "otro") : "directo"; }
+  const enviar = e => { try { navigator.sendBeacon("https://respondedor-aha.ahainvesting.workers.dev/v?f=" + f + "&e=" + e, "1"); } catch(x){} };
+  let ya = false; try { ya = sessionStorage.getItem("aha_v"); sessionStorage.setItem("aha_v", "1"); } catch(e){}
+  if(!ya) enviar("visita");
+  $("wa").addEventListener("click", () => { if(!$("wa").getAttribute("aria-disabled")) enviar("clic_agendar"); });
+  document.querySelectorAll('a[href*="wa.me"]:not(#wa)').forEach(a => a.addEventListener("click", () => enviar("clic_duda")));
+})();
 renderTestimonios(); renderPlanes(); renderDays(); renderTimes(); update();
 </script>
 
